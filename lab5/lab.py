@@ -4,7 +4,7 @@ class File:
     """Конструктор класу File"""
     self._name = name
     self._extension = extension
-    self._size = size
+    self.size = size
     self._parent = (
         None
     )
@@ -76,9 +76,11 @@ class Folder:
 
   @property
   def items(self):
-    return self._items
+    return self._items.copy()
 
   def add_item(self, item):
+    if not isinstance(item, (File, Folder)):
+      raise TypeError("Only File or Folder objects can be added")
     item._parent = self
     self._items.append(item)
 
